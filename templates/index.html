@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7CC Group Game</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>🎮 Welcome to 7CC Group Game!</h1>
+  <p>7CC Group is hosting this fun game. Try to click the moving logo to score points!</p>
+
+  <div id="gameArea">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/7.svg/240px-7.svg.png" 
+         id="target" alt="7CC Logo">
+  </div>
+
+  <p>Score: <span id="score">0</span></p>
+
+  <script>
+    let score = 0;
+    const target = document.getElementById("target");
+    const gameArea = document.getElementById("gameArea");
+    const scoreBoard = document.getElementById("score");
+
+    function moveTarget() {
+      const x = Math.random() * (gameArea.clientWidth - 100);
+      const y = Math.random() * (gameArea.clientHeight - 100);
+      target.style.left = `${x}px`;
+      target.style.top = `${y}px`;
+    }
+
+    target.addEventListener("click", () => {
+      score++;
+      scoreBoard.textContent = score;
+      moveTarget();
+    });
+
+    setInterval(moveTarget, 2000);
+  </script>
+</body>
+</html>
